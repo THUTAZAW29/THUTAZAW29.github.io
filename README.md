@@ -27,7 +27,7 @@
 - `style.css`, `space.css`, `chroma-detail.css`, `team-project.css`, `language.css` — スタイル
 - `script.js`, `video-embed.js` — ナビゲーション、画像拡大、動画表示
 - `assets/` — ゲーム画像とMiro企画ボード画像
-- `THUTA_ZAW_Portfolio.pdf` — 旧版のHome Hearth資料（「完全自作エンジン」等の古い表記を含むため、サイトからのリンクは削除済み。更新するまで提出しないこと）
+- `THUTA_ZAW_Portfolio.pdf` — Home Hearthのポートフォリオ資料（9ページ。原作チームのクレジット、私の改修3件の解説とコード、コミット一覧、GitHubリンクを掲載）
 
 ## 公開・提出に関する注意
 
