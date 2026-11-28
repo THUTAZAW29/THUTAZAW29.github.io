@@ -4,7 +4,7 @@
 
 ## 掲載プロジェクト
 
-1. **Home Hearth** — C++ / DirectX、自作エンジンによる3Dマルチプレイヤー・アクションゲーム。TCP/UDP通信、3Dレンダリング、キャラクター制御などを紹介。HAL東京・HAL名古屋・HAL大阪の3校対抗コンテストでの技術力賞と、進級制作展（HAL EVENT WEEK）での独創力賞を記載。
+1. **Home Hearth** — オープンソースのC++ / DirectX 11協力型ゲーム「Homehearth」（BTH学生チーム, MIT）のフォーク。本人の改修（スナップショット補間、描画スレッドの同期修正、起動クラッシュ修正、ゲーム中の設定画面）を紹介し、GitHub（https://github.com/THUTAZAW29/Homehearth）へリンク。HAL東京・HAL名古屋・HAL大阪の3校対抗コンテストでの技術力賞と、進級制作展（HAL EVENT WEEK）での独創力賞を記載。
 2. **Chroma Painter** — C++ / DirectX 2D。色で足場の性質を変える2Dプラットフォームゲーム。ソースコードを確認した技術解説、スクリーンショット、YouTube動画を掲載。
 3. **Space Shooter** — Unity 6 / C#、2Dシューティング。HP・エネルギー、ウェーブ管理、オブジェクトプールなどを、Unity Inspector画像とゲーム画面に基づいて紹介。
 4. **１００年後 (100 Years Later)** — Unityを使用したグループゲーム企画。本人の担当は**プレイヤー移動の実装とマップ設計**。Miroの企画資料から、ストーリー、4つのステージ案、チーム全体で検討しているMemory Rewind / Memory Steal / Memory Policeのコンセプトを紹介。
@@ -27,7 +27,7 @@
 - `style.css`, `space.css`, `chroma-detail.css`, `team-project.css`, `language.css` — スタイル
 - `script.js`, `video-embed.js` — ナビゲーション、画像拡大、動画表示
 - `assets/` — ゲーム画像とMiro企画ボード画像
-- `THUTA_ZAW_Portfolio.pdf` — Home Hearthのポートフォリオ資料
+- `THUTA_ZAW_Portfolio.pdf` — 旧版のHome Hearth資料（「完全自作エンジン」等の古い表記を含むため、サイトからのリンクは削除済み。更新するまで提出しないこと）
 
 ## 公開・提出に関する注意
 

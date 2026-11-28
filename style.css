@@ -421,3 +421,16 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .contribution-note h4 { font-size:.85rem; letter-spacing:.02em; margin:0 0 .5rem; color:var(--text, #f4f4f4); }
 .contribution-note p { margin:0; font-size:.9rem; line-height:1.78; }
 @media(max-width:650px) { .contribution-note { padding:.85rem; } .award-explanation { font-size:.75rem; } }
+
+/* Code shown as text (my own code, linked to GitHub) instead of screenshots */
+.code-card { margin: auto; width: 100%; position: relative; z-index: 1; background: #0e131a; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; box-shadow: 0 25px 45px rgba(0, 0, 0, .35); overflow: hidden; }
+.code-card-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #161c24; border-bottom: 1px solid rgba(255, 255, 255, .06); color: #8b96a3; font: 600 11px/1 Consolas, Monaco, monospace; }
+.code-card-bar i { width: 9px; height: 9px; border-radius: 50%; background: #e0605a; }
+.code-card-bar i:nth-child(2) { background: #e6b56e; }
+.code-card-bar i:nth-child(3) { background: #5fbf74; margin-right: 6px; }
+.code-card pre { margin: 0; padding: 14px 16px; overflow-x: auto; color: #d6dde6; font: 12px/1.6 Consolas, Monaco, monospace; white-space: pre; }
+.code-card .c { color: #6f8a6a; }
+.code-card .k { color: #e6b56e; }
+.tech-image-caption a, .chroma-mechanics a { color: var(--gold); text-decoration: none; }
+.tech-image-caption a:hover, .chroma-mechanics a:hover { text-decoration: underline; }
+.chroma-mechanics .commit-link { display: inline-block; margin-top: 10px; font: 700 11px/1 Consolas, Monaco, monospace; letter-spacing: .04em; }
