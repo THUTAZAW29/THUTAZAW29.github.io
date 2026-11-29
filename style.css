@@ -434,3 +434,13 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .tech-image-caption a, .chroma-mechanics a { color: var(--gold); text-decoration: none; }
 .tech-image-caption a:hover, .chroma-mechanics a:hover { text-decoration: underline; }
 .chroma-mechanics .commit-link { display: inline-block; margin-top: 10px; font: 700 11px/1 Consolas, Monaco, monospace; letter-spacing: .04em; }
+
+/* Detail pages: "my code" block with explanation + code card */
+.detail-code { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 36px; align-items: start; margin-top: 56px; }
+.detail-code-kicker { display: block; font: 700 12px/1 Consolas, Monaco, monospace; letter-spacing: .14em; color: #e6b56e; margin-bottom: 12px; }
+.detail-code h3 { margin: 0 0 12px; font-size: 26px; line-height: 1.35; }
+.detail-code p, .detail-code li { color: #c3cbd5; font-size: 15px; line-height: 1.8; }
+.detail-code ul { margin: 0 0 14px; padding-left: 18px; }
+.detail-code li { margin-bottom: 6px; }
+.detail-code-note { border-left: 3px solid #e6b56e; padding: 8px 14px; background: rgba(255, 255, 255, .03); font-size: 14px !important; }
+@media (max-width: 900px) { .detail-code { grid-template-columns: 1fr; } }

@@ -50,7 +50,7 @@
 <h1 id="cp-title">CHROMA<br/><em>PAINTER</em><span class="cp-title-dot">.</span></h1>
 <p class="cp-lead">色を塗る。<br/>世界のルールが変わる。</p>
 <p class="cp-lead-sub">色ごとの性質を使い分けてゴールを目指す、2Dプラットフォームアクション。ペイント弾の着弾によって足場の挙動が変わるゲームシステムを、C++で実装しました。</p>
-<div class="cp-hero-tags"><span>C++</span><span>DIRECTX 11</span><span>2D PLATFORMER</span><span>VISUAL STUDIO</span></div>
+<div class="cp-hero-tags"><span>C++</span><span>DIRECTX 11</span><span>2D PLATFORMER</span><span>VISUAL STUDIO</span><span>NO GAME ENGINE</span></div>
 <div class="cp-hero-actions">
 <a class="btn btn-primary" href="#video">WATCH GAMEPLAY <span aria-hidden="true">↗</span></a>
 <a class="btn btn-outline" href="#technical">ENGINEERING <span aria-hidden="true">↓</span></a>
@@ -80,7 +80,7 @@
 <div class="cp-overview-copy">
 <p>プレイヤーは赤・青・黄のペイントを切り替え、ステージ上の塗装可能なブロックに弾を当てながら進みます。色によって反発、滑走、壁面移動などの動きが変わるため、アクションとパズルの両方の判断が必要です。</p>
 <p>敵の弱点色、スライムの一時的な足場化、はしごによる上下移動などを組み合わせ、ステージ右端のドアを目指します。</p>
-<p class="cp-smallprint">個人制作。HAL東京の授業で配布されたDirectX 11フレームワーク（描画初期化・シェーダー等）と授業配布の画像・サウンド素材を使用し、ゲームロジックをC++で実装しました。一部のコードは生成AIの提案を参考にし、確認・修正して組み込んでいます。</p>
+<p class="cp-smallprint">個人制作。HAL東京の授業で配布されたDirectX 11フレームワーク（描画初期化・シェーダー等）と授業配布の画像・サウンド素材を使用し、ゲームロジックをC++で実装しました。一部のコードは生成AIの提案を参考にし、確認・修正して組み込んでいます。提出前の不具合修正（ゲームループの速度、リスタート時の処理、音声のエラー処理、タイトル・リザルト画面の入力）は生成AI（Claude）の支援を受けて行いました。</p>
 </div>
 </div>
 <div aria-label="3色のペイント効果" class="cp-colors">
@@ -98,7 +98,25 @@
 <article class="cp-tech-row"><div class="cp-tech-id">02</div><div class="cp-tech-title"><span class="cp-tech-kicker">TILE MAP / COLLISION</span><h3>50×28タイルの<br/>ステージ制御</h3></div><div class="cp-tech-copy"><p>32×32ピクセルのタイルを2次元配列で管理し、ブロック・はしご・敵・アイテムを配置。矩形同士の当たり判定と位置補正を使い、着地・壁衝突・移動を処理します。</p><div class="cp-tech-tags"><span>32px tiles</span><span>AABB collision</span><span>Level data</span></div></div></article>
 <article class="cp-tech-row"><div class="cp-tech-id">03</div><div class="cp-tech-title"><span class="cp-tech-kicker">CHARACTER CONTROLLER</span><h3>移動・アニメーション・<br/>はしご操作</h3></div><div class="cp-tech-copy"><p>経過時間を用いた位置と速度の更新に加え、ジャンプ、壁ジャンプ、はしご昇降を制御。移動方向や状態に応じてスプライトアニメーションを切り替えます。</p><div class="cp-tech-tags"><span>Delta time</span><span>Sprite animation</span><span>Ladder</span></div></div></article>
 <article class="cp-tech-row"><div class="cp-tech-id">04</div><div class="cp-tech-title"><span class="cp-tech-kicker">ENEMIES / SCENE FLOW</span><h3>敵の弱点と<br/>クリアまでの演出</h3></div><div class="cp-tech-copy"><p>敵の色別弱点とHP、スライムを一時的に固体化する処理を実装。ゴールのドアに到達するとフェード演出を挟み、タイトル／ゲーム／リザルトのシーンを遷移します。</p><div class="cp-tech-tags"><span>Enemy logic</span><span>Scene transition</span><span>Fade</span></div></div></article>
+<article class="cp-tech-row"><div class="cp-tech-id">05</div><div class="cp-tech-title"><span class="cp-tech-kicker">GAME LOOP / STABILITY</span><h3>固定60fpsの<br/>ゲームループ</h3></div><div class="cp-tech-copy"><p>更新を60fps固定にし、経過時間に上限を設けて、処理が重くなったときの挙動を安定させました。ミス時は音声やテクスチャを再読み込みせずにステージだけを初期化し、リザルト後のリスタートや音声の読み込み失敗時の処理も整えています。</p><div class="cp-tech-tags"><span>Fixed timestep</span><span>Stage reset</span><span>Error handling</span></div></div></article>
 </div>
+<div class="detail-code"><div><span class="detail-code-kicker">MY CODE / COLOR PHYSICS</span><h3>色ごとの<br/>物理挙動</h3><p>当たり判定で押し戻した方向から「着地」と「壁への接触」を見分け、そのタイルの現在の色に応じて反発・滑走・壁ジャンプを切り替えています。描画の色も同じタイルデータから決めています。</p></div><figure class="code-card"><figcaption class="code-card-bar"><i></i><i></i><i></i>src/game.cpp — CheckPlayerMapCollision()</figcaption><pre><code>if (resolution.y &lt; 0) {               <span class="c">// landed on a tile</span>
+    g_Player.isGrounded = true;
+    if (g_Map[index].type == PlatformType::PAINTABLE) {
+        switch (g_Map[index].currentColor) {
+        case ColorType::RED:  g_Player.velocity.y = -400.0f; break; <span class="c">// bounce</span>
+        case ColorType::BLUE: g_Player.onIce = true; break;         <span class="c">// slide</span>
+        default: break;
+        }
+    }
+}
+if (std::abs(resolution.x) &gt; 0) {     <span class="c">// touching a wall</span>
+    if (g_Map[index].type == PlatformType::PAINTABLE &amp;&amp;
+        g_Map[index].currentColor == ColorType::YELLOW &amp;&amp; !g_Player.isGrounded) {
+        if (g_Player.velocity.y &gt; 0) g_Player.velocity.y *= 0.1f; <span class="c">// slow fall</span>
+        g_Player.canWallJump = true;
+    }
+}</code></pre></figure></div>
 </div>
 </section>
 <section aria-labelledby="controls-title" class="cp-section cp-controls">
